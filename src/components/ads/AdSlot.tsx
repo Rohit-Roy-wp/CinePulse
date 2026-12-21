@@ -14,7 +14,7 @@ const ENABLE_ADS = true;
 
 export function AdSlot({
   type,
-  client = process.env.NEXT_PUBLIC_ADSENSE_CLIENT_ID,
+  client = process.env.NEXT_PUBLIC_ADSENSE_CLIENT_ID || "ca-pub-5989705913030838",
   slot,
   className = "",
 }: AdSlotProps) {
