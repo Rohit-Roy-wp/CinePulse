@@ -80,6 +80,12 @@ This document tracks all completed engineering milestones, active features, and 
 - [x] Adhered to Next.js 16 / React 19 hydration rules (`suppressHydrationWarning`, `type="button"`, mounted client guard).
 - [x] Verified functionality for current date (Diwali) and future calendar festivals with automated test script and clean compilation.
 
+### Milestone 11: Catalog Expansion (77 Reviews) & Production AdSense Hardening
+- [x] Added null/undefined category guards in `src/lib/reviews.ts` to prevent crashes during review creation.
+- [x] Enabled AdSense rendering in `src/components/ads/AdSlot.tsx` with production fallback client ID (`ca-pub-5989705913030838`).
+- [x] Expanded review catalog to **77 reviews** (added *The Great Departure*, *Chindi Pakad*, *Chor Nikal Ke Bhaga 2*, *Eetha*, *Gunmaaster G9*, *Maatrubhumi: May War Rest in Peace*, *Mr. and Mrs. Grey*, *Yeh Prem Mol Liya*, and recent catalog additions).
+- [x] Verified YAML frontmatter and image paths across all 77 MDX files with zero YAML errors.
+
 ---
 
 ## 2. Active Roadmap & Future Tasks
