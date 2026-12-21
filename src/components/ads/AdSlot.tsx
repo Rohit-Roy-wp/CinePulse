@@ -10,7 +10,7 @@ interface AdSlotProps {
 }
 
 // Ads toggle: Set to true when Google AdSense account is approved and live
-const ENABLE_ADS = true;
+const ENABLE_ADS = false;
 
 export function AdSlot({
   type,
