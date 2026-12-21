@@ -61,6 +61,7 @@ export function getReviewBySlug(slug: string): ReviewPost | null {
 export function getReviewsByCategory(categorySlug: string): ReviewPost[] {
   const allReviews = getAllReviews();
   return allReviews.filter((review) => {
+    if (!review.category) return false;
     const slug = review.category.toLowerCase().replace(/\s+/g, "-");
     return slug === categorySlug.toLowerCase();
   });
@@ -76,9 +77,10 @@ export function getFeaturedReviews(): { hero: ReviewPost | null; trending: Revie
 }
 
 export function getRelatedReviews(currentSlug: string, category: string, limit = 3): ReviewPost[] {
+  if (!category) return [];
   const allReviews = getAllReviews();
   return allReviews
-    .filter((r) => r.slug !== currentSlug && r.category.toLowerCase() === category.toLowerCase())
+    .filter((r) => r.slug !== currentSlug && r.category?.toLowerCase() === category.toLowerCase())
     .slice(0, limit);
 }
 
@@ -111,6 +113,7 @@ export function getAllCategories(): CategoryInfo[] {
   };
 
   allReviews.forEach((review) => {
+    if (!review.category) return;
     const slug = review.category.toLowerCase().replace(/\s+/g, "-");
     const existing = categoryMap.get(slug);
     if (existing) {
