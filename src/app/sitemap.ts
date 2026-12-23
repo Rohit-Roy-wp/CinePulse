@@ -1,10 +1,12 @@
 import { MetadataRoute } from "next";
 import { getAllReviews, getAllCategories } from "@/lib/reviews";
+import { getAllInterviews } from "@/lib/interviews";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const baseUrl = "https://thecineverse.in";
   const reviews = getAllReviews();
   const categories = getAllCategories();
+  const interviews = getAllInterviews();
 
   // Static routes
   const staticRoutes: MetadataRoute.Sitemap = [
@@ -56,5 +58,21 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: 0.8,
   }));
 
-  return [...staticRoutes, ...reviewRoutes, ...categoryRoutes];
+  // Exclusive interview routes
+  const interviewRoutes: MetadataRoute.Sitemap = [
+    {
+      url: `${baseUrl}/interviews`,
+      lastModified: new Date(),
+      changeFrequency: "weekly",
+      priority: 0.8,
+    },
+    ...interviews.map((item) => ({
+      url: `${baseUrl}/interviews/${item.slug}`,
+      lastModified: new Date(item.date),
+      changeFrequency: "monthly" as const,
+      priority: 0.9,
+    })),
+  ];
+
+  return [...staticRoutes, ...reviewRoutes, ...categoryRoutes, ...interviewRoutes];
 }

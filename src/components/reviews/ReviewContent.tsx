@@ -3,12 +3,14 @@ import { AdSlot } from "../ads/AdSlot";
 import { ReviewPost } from "@/lib/types";
 
 interface ReviewContentProps {
-  review: ReviewPost;
+  review?: ReviewPost;
+  content?: string;
 }
 
-export function ReviewContent({ review }: ReviewContentProps) {
+export function ReviewContent({ review, content }: ReviewContentProps) {
   // Parse markdown into rendered segments with mid-article AdSense placement
-  const lines = review.content.split("\n");
+  const markdownSource = content ?? review?.content ?? "";
+  const lines = markdownSource.split("\n");
   const renderedElements: React.ReactNode[] = [];
   
   let currentList: string[] = [];
@@ -33,9 +35,22 @@ export function ReviewContent({ review }: ReviewContentProps) {
   };
 
   const renderInlineStyles = (text: string) => {
-    // Basic inline markdown: bold **text**, italic *text*
-    const parts = text.split(/(\*\*.*?\*\*|\*.*?\*)/g);
+    // Inline markdown: [label](url), bold **text**, italic *text*
+    const parts = text.split(/(\[[^\]]+\]\([^)]+\)|\*\*.*?\*\*|\*.*?\*)/g);
     return parts.map((part, index) => {
+      const linkMatch = part.match(/^\[([^\]]+)\]\(([^)]+)\)$/);
+      if (linkMatch) {
+        const [, label, href] = linkMatch;
+        return (
+          <a
+            key={index}
+            href={href}
+            className="text-red-400 hover:text-red-300 underline underline-offset-4 font-semibold transition-colors"
+          >
+            {label}
+          </a>
+        );
+      }
       if (part.startsWith("**") && part.endsWith("**")) {
         return (
           <strong key={index} className="text-white font-bold">
@@ -148,7 +163,7 @@ export function ReviewContent({ review }: ReviewContentProps) {
       {renderedElements}
 
       {/* Score Breakdown Section */}
-      {review.scoreBreakdown && (
+      {review?.scoreBreakdown && (
         <div className="mt-12 p-6 sm:p-8 rounded-2xl glass-panel border border-white/10 bg-zinc-900/90">
           <h3 className="text-xl font-black text-white uppercase tracking-wider mb-6 flex items-center gap-2">
             <span className="w-2.5 h-2.5 rounded-full bg-red-500" />

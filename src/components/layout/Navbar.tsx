@@ -2,7 +2,7 @@
 
 import React, { useState } from "react";
 import Link from "next/link";
-import { Film, Search, Menu, X, Clapperboard, Flame, Tv } from "lucide-react";
+import { Film, Search, Menu, X, Clapperboard, Flame, Tv, Mic } from "lucide-react";
 
 interface NavbarProps {
   onSearchOpen?: () => void;
@@ -71,6 +71,13 @@ export function Navbar({ onSearchOpen }: NavbarProps) {
             >
               <Tv className="w-4 h-4 text-zinc-400 shrink-0" />
               Anime
+            </Link>
+            <Link
+              href="/interviews"
+              className="px-3 xl:px-3.5 py-2 text-sm font-medium text-zinc-300 hover:text-white hover:bg-white/5 rounded-lg transition-colors flex items-center gap-1.5 whitespace-nowrap"
+            >
+              <Mic className="w-4 h-4 text-red-400 shrink-0" />
+              Interviews
             </Link>
           </nav>
 
@@ -154,6 +161,13 @@ export function Navbar({ onSearchOpen }: NavbarProps) {
               className="block px-4 py-2.5 rounded-lg text-base font-medium text-zinc-300 hover:text-white hover:bg-white/5"
             >
               Anime
+            </Link>
+            <Link
+              href="/interviews"
+              onClick={() => setMobileMenuOpen(false)}
+              className="block px-4 py-2.5 rounded-lg text-base font-medium text-zinc-300 hover:text-white hover:bg-white/5"
+            >
+              Exclusive Interviews
             </Link>
             <div className="pt-2 border-t border-white/10 flex flex-col gap-2 px-4">
               <Link

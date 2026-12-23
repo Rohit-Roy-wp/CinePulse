@@ -86,6 +86,13 @@ This document tracks all completed engineering milestones, active features, and 
 - [x] Expanded review catalog to **77 reviews** (added *The Great Departure*, *Chindi Pakad*, *Chor Nikal Ke Bhaga 2*, *Eetha*, *Gunmaaster G9*, *Maatrubhumi: May War Rest in Peace*, *Mr. and Mrs. Grey*, *Yeh Prem Mol Liya*, and recent catalog additions).
 - [x] Verified YAML frontmatter and image paths across all 77 MDX files with zero YAML errors.
 
+### Milestone 12: Exclusive Interviews Pipeline & Sonal Sehgal Q&A
+- [x] Added `InterviewFrontmatter` and `InterviewPost` types in `src/lib/types.ts` and built `src/lib/interviews.ts` MDX loader.
+- [x] Created dedicated `/interviews` archive and `/interviews/[slug]` article routes with Schema.org `Article` JSON-LD, OpenGraph/Twitter metadata, `generateStaticParams()`, and `revalidate = 3600`.
+- [x] Published *Exclusive Interview: Sonal Sehgal on Writing & Starring in 'The Great Departure'* (`content/interviews/sonal-sehgal-the-great-departure.mdx`) with official Buffalo 8 credit and cross-linking to the film review.
+- [x] Enhanced `ReviewContent.tsx` to parse inline markdown links `[label](href)` and updated `SocialShare.tsx` with configurable `basePath`.
+- [x] Wired `Interviews` into `Navbar.tsx`, `Footer.tsx`, and `sitemap.ts`.
+
 ---
 
 ## 2. Active Roadmap & Future Tasks

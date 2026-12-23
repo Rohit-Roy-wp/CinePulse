@@ -44,6 +44,8 @@ CinePulse follows a Hybrid Static Generation (SSG) with Incremental Static Regen
 ```
 CinePulse/
 ├── content/
+│   ├── interviews/            # Exclusive filmmaker & actor Q&A MDX files
+│   │   └── sonal-sehgal-the-great-departure.mdx
 │   └── reviews/               # MDX review files with YAML frontmatter
 │       ├── udta-teer.mdx
 │       ├── the-beekeeper.mdx
@@ -70,6 +72,7 @@ CinePulse/
 │   │   ├── terms/page.tsx     # Terms of service & DMCA compliance
 │   │   ├── privacy-policy/    # Privacy policy & AdSense disclosure
 │   │   ├── category/[slug]/   # Dynamic category archive routes
+│   │   ├── interviews/        # Exclusive filmmaker & actor Q&A routes
 │   │   ├── reviews/[slug]/    # Dynamic individual film review routes
 │   │   ├── sitemap.ts         # Automated XML sitemap generator
 │   │   └── robots.ts          # Search engine crawler directives
@@ -96,6 +99,7 @@ CinePulse/
 │   │       └── JsonLd.tsx     # Schema.org Movie & Review structured data
 │   └── lib/
 │       ├── festivals.ts       # Automated year-round festival calendar & greeting engine
+│       ├── interviews.ts      # Exclusive interviews filesystem reader & query methods
 │       ├── reviews.ts         # Content filesystem reader & query methods
 │       ├── types.ts           # TypeScript interfaces (ReviewPost, Frontmatter)
 │       └── utils.ts           # Date formatters, reading time, parsers

@@ -22,11 +22,12 @@ function FacebookIcon({ className = "w-4 h-4" }: { className?: string }) {
 interface SocialShareProps {
   title: string;
   slug: string;
+  basePath?: string;
 }
 
-export function SocialShare({ title, slug }: SocialShareProps) {
+export function SocialShare({ title, slug, basePath = "reviews" }: SocialShareProps) {
   const [copied, setCopied] = useState(false);
-  const [currentUrl, setCurrentUrl] = useState(`https://thecineverse.in/reviews/${slug}`);
+  const [currentUrl, setCurrentUrl] = useState(`https://thecineverse.in/${basePath}/${slug}`);
 
   useEffect(() => {
     if (typeof window !== "undefined") {

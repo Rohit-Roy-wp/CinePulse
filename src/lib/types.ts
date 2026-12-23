@@ -43,3 +43,29 @@ export interface CategoryInfo {
   description: string;
   count: number;
 }
+
+export interface InterviewFrontmatter {
+  title: string;
+  slug: string;
+  date: string;
+  interviewee: string;
+  role: string;
+  filmTitle: string;
+  filmSlug?: string;
+  director?: string;
+  platform?: string;
+  image: string;
+  backdrop?: string;
+  photoCredit?: string;
+  description: string;
+  author: {
+    name: string;
+    role: string;
+  };
+  featured?: boolean;
+}
+
+export interface InterviewPost extends InterviewFrontmatter {
+  content: string;
+  readingTime: string;
+}
