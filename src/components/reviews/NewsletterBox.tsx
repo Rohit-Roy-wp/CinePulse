@@ -37,7 +37,7 @@ export function NewsletterBox() {
   };
 
   return (
-    <section className="my-16 rounded-2xl p-8 sm:p-12 bg-zinc-900 border border-zinc-800">
+    <section className="my-4 rounded-2xl p-6 sm:p-10 bg-zinc-900 border border-zinc-800">
       <div className="max-w-2xl mx-auto text-center space-y-4">
         <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-red-950/40 border border-red-500/20 text-red-400 text-xs font-semibold">
           <Mail className="w-3.5 h-3.5" />

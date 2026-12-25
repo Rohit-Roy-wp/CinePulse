@@ -71,6 +71,13 @@ This document stores persistent historical context, key architectural decisions,
 
 ---
 
+### Decision 7: Compact 12-Item Pagination & Vertical Rhythm Cleanup
+- **Pagination Density:** Chose **12 reviews per page** (3 rows × 4 columns on desktop) because 12 is the LCM of 4, 3, 2, and 1—guaranteeing completely filled rows across Desktop, Laptop, Tablet, and Mobile with zero orphan gaps.
+- **Single-Row Mobile Constraint:** Restricted visible page numbers in `src/components/reviews/Pagination.tsx` to a maximum of 4 numbered buttons + ellipsis (`< 1 2 ... 7 >`) so pagination never wraps into a second row on narrow 320px–375px mobile screens.
+- **Stacked Margin Fix:** Eliminated ~200px of cumulative empty black space above `Footer` caused by stacked margins/paddings across `ReviewFilterGrid.tsx` (`my-12` → `my-4`), `NewsletterBox.tsx` (`my-16 p-8 sm:p-12` → `my-4 p-6 sm:p-10`), `Footer.tsx` (`mt-20 py-16` → `mt-8 py-10 sm:py-12`), `page.tsx` (`space-y-12` → `space-y-8 sm:space-y-10`), and `reviews/[slug]/page.tsx` (`pt-16` → `pt-10`).
+
+---
+
 ## 3. Essential Commands Reference
 
 ```powershell

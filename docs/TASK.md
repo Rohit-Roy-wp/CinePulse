@@ -93,6 +93,13 @@ This document tracks all completed engineering milestones, active features, and 
 - [x] Enhanced `ReviewContent.tsx` to parse inline markdown links `[label](href)` and updated `SocialShare.tsx` with configurable `basePath`.
 - [x] Wired `Interviews` into `Navbar.tsx`, `Footer.tsx`, and `sitemap.ts`.
 
+### Milestone 13: Compact Numbered Pagination (12 Reviews / Page) & Vertical Rhythm Cleanup
+- [x] Created reusable `src/components/reviews/Pagination.tsx` with `← Prev`, compact single-row page numbers (max 4 visible page buttons + ellipsis so mobile never wraps), `Next →`, and range indicator (*"Showing X–Y of Z reviews"*), adhering to React 19 hydration rules (`type="button"`, `suppressHydrationWarning`).
+- [x] Integrated 12-item pagination (3 desktop rows) into `ReviewFilterGrid.tsx` with auto-reset to Page 1 on filter/search/sort changes and smooth scroll-to-top on page change.
+- [x] Enabled `hideCategoryPills` mode in `ReviewFilterGrid.tsx` and wired it into `src/app/category/[slug]/page.tsx` so all category archives also support numbered pagination, search, and sorting.
+- [x] Eliminated stacked vertical spacing voids between `ReviewFilterGrid`, `NewsletterBox`, `Footer`, `page.tsx`, and `reviews/[slug]/page.tsx`.
+- [x] Expanded catalog to **79 reviews** (including *Love Bite* & *OM: Operation Mole*) and verified `npx tsc --noEmit` with 0 errors.
+
 ---
 
 ## 2. Active Roadmap & Future Tasks

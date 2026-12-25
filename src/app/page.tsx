@@ -17,7 +17,7 @@ export default function HomePage() {
   const heroReview = hero || allReviews[0];
 
   return (
-    <div className="space-y-12">
+    <div className="space-y-8 sm:space-y-10">
       
       {/* Hero Section: Featured Blockbuster Review */}
       {heroReview && (

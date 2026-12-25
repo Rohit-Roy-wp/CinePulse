@@ -4,8 +4,8 @@ import { Film, Heart, Mail } from "lucide-react";
 
 export function Footer() {
   return (
-    <footer className="bg-[#07080b] border-t border-white/10 text-zinc-400 mt-20">
-      <div className="max-w-[1680px] mx-auto px-4 sm:px-6 lg:px-10 xl:px-12 py-16">
+    <footer className="bg-[#07080b] border-t border-white/10 text-zinc-400 mt-8">
+      <div className="max-w-[1680px] mx-auto px-4 sm:px-6 lg:px-10 xl:px-12 py-10 sm:py-12">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-10">
 
           {/* Brand Column */}
@@ -110,7 +110,7 @@ export function Footer() {
 
         </div>
 
-        <div className="mt-12 pt-8 border-t border-white/5 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-zinc-400">
+        <div className="mt-8 pt-6 border-t border-white/5 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-zinc-400">
           <p>© {new Date().getFullYear()} The Cineverse Media. All rights reserved.</p>
           <p className="flex items-center gap-1.5">
             Crafted with <Heart className="w-3.5 h-3.5 text-red-500 fill-red-500" /> for cinema enthusiasts

@@ -88,6 +88,7 @@ CinePulse/
 │   │   │   ├── Footer.tsx     # 5-column editorial footer
 │   │   │   └── SiteHeader.tsx # Header state wrapper
 │   │   ├── reviews/
+│   │   │   ├── Pagination.tsx # Numbered pagination controls (12 items/page)
 │   │   │   ├── ReviewCard.tsx # 4-column responsive critique card
 │   │   │   ├── ReviewFilterGrid.tsx # Category filter, search, & sort
 │   │   │   ├── QuickInfoBox.tsx # Film metadata, verdict, & rating meter

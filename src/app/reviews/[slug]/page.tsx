@@ -228,7 +228,7 @@ export default async function ReviewDetailPage({ params }: PageProps) {
 
       {/* Related Reviews Section */}
       {relatedReviews.length > 0 && (
-        <section className="pt-16 border-t border-white/10 space-y-6">
+        <section className="pt-10 border-t border-white/10 space-y-6">
           <div className="flex items-center justify-between">
             <h3 className="text-2xl font-black text-white tracking-tight">
               More in {review.category}

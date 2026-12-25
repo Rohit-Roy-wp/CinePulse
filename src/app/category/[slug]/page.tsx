@@ -3,7 +3,7 @@ import { notFound } from "next/navigation";
 import Link from "next/link";
 import type { Metadata } from "next";
 import { getAllCategories, getReviewsByCategory } from "@/lib/reviews";
-import { ReviewCard } from "@/components/reviews/ReviewCard";
+import { ReviewFilterGrid } from "@/components/reviews/ReviewFilterGrid";
 import { AdSlot } from "@/components/ads/AdSlot";
 import { ChevronRight, Film, Clapperboard } from "lucide-react";
 
@@ -105,11 +105,7 @@ export default async function CategoryPage({ params }: CategoryPageProps) {
             </Link>
           </div>
         ) : (
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
-            {reviews.map((review) => (
-              <ReviewCard key={review.slug} review={review} />
-            ))}
-          </div>
+          <ReviewFilterGrid reviews={reviews} hideCategoryPills />
         )}
       </section>
     </div>
