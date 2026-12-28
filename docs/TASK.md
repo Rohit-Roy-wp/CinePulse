@@ -100,10 +100,11 @@ This document tracks all completed engineering milestones, active features, and 
 - [x] Eliminated stacked vertical spacing voids between `ReviewFilterGrid`, `NewsletterBox`, `Footer`, `page.tsx`, and `reviews/[slug]/page.tsx`.
 - [x] Expanded catalog to **79 reviews** (including *Love Bite* & *OM: Operation Mole*) and verified `npx tsc --noEmit` with 0 errors.
 
-### Milestone 14: Official Social Profiles Integration
-- [x] Added official Instagram (`@thecineverse7`) and X (`@thecineversein`) profile links to `Footer.tsx`.
+### Milestone 14: Official Social Profiles Integration & Verdict Standardization
+- [x] Added official Instagram (`@thecineverse7`) and X (`@thecineversein`) profile links to the right-hand `Get In Touch` column in `Footer.tsx`.
 - [x] Updated `SocialShare.tsx` X share intent to include `&via=thecineversein`.
 - [x] Added `sameAs` social profile URLs to Schema.org `Organization` publisher metadata in `JsonLd.tsx` and `interviews/[slug]/page.tsx`.
+- [x] Audited and standardized `verdict` frontmatter across all **82 reviews** to strictly match the 10-point rating scale (*Masterpiece* ≥ 9.0, *Must Watch / Blockbuster* 7.0–8.9, *One-Time Watch* 5.0–6.9, *Skip* < 5.0).
 
 ---
 
