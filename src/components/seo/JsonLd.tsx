@@ -26,6 +26,10 @@ export function JsonLd({ review }: JsonLdProps) {
       "@type": "Organization",
       name: "The Cineverse",
       url: "https://thecineverse.in",
+      sameAs: [
+        "https://www.instagram.com/thecineverse7/",
+        "https://x.com/thecineversein",
+      ],
       logo: {
         "@type": "ImageObject",
         url: "https://thecineverse.in/images/logo.png",

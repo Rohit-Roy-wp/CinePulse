@@ -92,6 +92,10 @@ export default async function InterviewPage({ params }: PageProps) {
       "@type": "Organization",
       name: "The Cineverse",
       url: "https://thecineverse.in",
+      sameAs: [
+        "https://www.instagram.com/thecineverse7/",
+        "https://x.com/thecineversein",
+      ],
     },
     mainEntityOfPage: {
       "@type": "WebPage",
