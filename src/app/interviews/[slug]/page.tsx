@@ -282,9 +282,7 @@ export default async function InterviewPage({ params }: PageProps) {
           )}
 
           {/* Sidebar AdSlot */}
-          <div className="rounded-2xl p-4 border border-zinc-800 bg-zinc-900 text-center">
-            <AdSlot type="sidebar" />
-          </div>
+          <AdSlot type="sidebar" />
 
         </aside>
 

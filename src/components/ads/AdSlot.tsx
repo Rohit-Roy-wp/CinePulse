@@ -51,7 +51,7 @@ export function AdSlot({
       format: "fluid",
     },
     sidebar: {
-      containerClass: "w-[300px] min-h-[250px] mx-auto",
+      containerClass: "w-full min-h-[250px] mx-auto rounded-2xl p-4 border border-zinc-800 bg-zinc-900",
       format: "rectangle",
     },
     banner: {

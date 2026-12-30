@@ -51,7 +51,7 @@ export default async function CategoryPage({ params }: CategoryPageProps) {
   const reviews = getReviewsByCategory(slug);
 
   return (
-    <div className="space-y-8 animate-fadeIn">
+    <div className="space-y-5 animate-fadeIn">
       {/* Breadcrumbs */}
       <nav aria-label="Breadcrumbs" className="flex items-center gap-2 text-xs text-zinc-400">
         <Link href="/" className="hover:text-white transition-colors">
@@ -62,24 +62,23 @@ export default async function CategoryPage({ params }: CategoryPageProps) {
       </nav>
 
       {/* Category Hero Banner */}
-      <header className="rounded-2xl p-8 sm:p-12 border border-zinc-800 bg-zinc-900 relative">
-        <div className="max-w-2xl space-y-3">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-red-950/40 border border-red-500/20 text-red-400 text-xs font-bold uppercase tracking-wider">
-            <Film className="w-3.5 h-3.5" />
+      <header className="rounded-2xl p-5 sm:p-7 border border-zinc-800 bg-zinc-900 relative">
+        <div className="max-w-3xl space-y-2">
+          <div className="inline-flex items-center gap-2 px-2.5 py-0.5 rounded-full bg-red-950/40 border border-red-500/20 text-red-400 text-[11px] font-bold uppercase tracking-wider">
+            <Film className="w-3 h-3" />
             <span>Category Archive</span>
           </div>
 
-          <h1 className="text-3xl sm:text-5xl font-black text-white tracking-tight">
-            {category.name} Reviews
-          </h1>
+          <div className="flex flex-wrap items-baseline justify-between gap-2">
+            <h1 className="text-2xl sm:text-3xl lg:text-4xl font-black text-white tracking-tight">
+              {category.name} Reviews
+            </h1>
 
-          <p className="text-sm sm:text-base text-zinc-400 leading-relaxed">
+          </div>
+
+          <p className="text-xs sm:text-sm text-zinc-400 leading-relaxed">
             {category.description}
           </p>
-
-          <div className="pt-2 text-xs font-semibold text-zinc-500">
-            Showing <span className="text-white font-bold">{reviews.length}</span> published reviews
-          </div>
         </div>
       </header>
 

@@ -176,9 +176,7 @@ export default async function ReviewDetailPage({ params }: PageProps) {
         <aside className="lg:col-span-4 space-y-6 lg:sticky lg:top-24">
 
           {/* Sticky Sidebar Google AdSense Slot */}
-          <div className="glass-panel rounded-2xl p-4 border border-white/10 text-center">
-            <AdSlot type="sidebar" />
-          </div>
+          <AdSlot type="sidebar" />
 
           {/* Fast Verdict Summary Card */}
           <div className="glass-panel rounded-2xl p-6 border border-white/10 space-y-4">

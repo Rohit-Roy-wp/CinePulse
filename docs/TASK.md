@@ -106,6 +106,13 @@ This document tracks all completed engineering milestones, active features, and 
 - [x] Added `sameAs` social profile URLs to Schema.org `Organization` publisher metadata in `JsonLd.tsx` and `interviews/[slug]/page.tsx`.
 - [x] Audited and standardized `verdict` frontmatter across all **82 reviews** to strictly match the 10-point rating scale (*Masterpiece* ≥ 9.0, *Must Watch / Blockbuster* 7.0–8.9, *One-Time Watch* 5.0–6.9, *Skip* < 5.0).
 
+### Milestone 15: AdSense Quality Hardening & Citation Cleanup
+- [x] Stripped **451 raw `[citation:...]` AI tags** across **17 MDX review files** to ensure clean editorial copy for AdSense quality review.
+- [x] Verified `ENABLE_ADS = false` in `src/components/ads/AdSlot.tsx` and moved sidebar card borders inside `AdSlot` (removing empty wrapper `<div>`s from `reviews/[slug]/page.tsx` and `interviews/[slug]/page.tsx`) so zero empty boxes render prior to AdSense approval.
+- [x] Compacted Category (`src/app/category/[slug]/page.tsx`) and Interviews (`src/app/interviews/page.tsx`) header banners (~40% height reduction) to bring content cards above the fold.
+- [x] Audited all **82 reviews**: 0 YAML errors, 0 remaining `[citation]` tags, 0 invalid categories, and 0 missing poster/backdrop images.
+- [x] Updated recent Dec 2026 box office figures and milestones across 9 theatrical reviews (*King*, *Avengers: Doomsday*, *Dune: Part Three*, *Eetha*, *Love Bite*, *OM: Operation Mole*, *Maatrubhumi*, *Yeh Prem Mol Liya*, *Mr. and Mrs. Grey*).
+
 ---
 
 ## 2. Active Roadmap & Future Tasks
