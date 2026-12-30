@@ -2,11 +2,12 @@ import React from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { getAllReviews, getFeaturedReviews } from "@/lib/reviews";
+import { HeroSpotlight } from "@/components/reviews/HeroSpotlight";
 import { ReviewFilterGrid } from "@/components/reviews/ReviewFilterGrid";
 import { NewsletterBox } from "@/components/reviews/NewsletterBox";
 import { RatingStars } from "@/components/reviews/RatingStars";
 import { AdSlot } from "@/components/ads/AdSlot";
-import { Flame, Star, Film, TrendingUp, ArrowRight, Play } from "lucide-react";
+import { Star, Film, TrendingUp, ArrowRight } from "lucide-react";
 
 export const revalidate = 3600; // SSG with ISR (1 hour)
 
@@ -14,91 +15,14 @@ export default function HomePage() {
   const allReviews = getAllReviews();
   const { hero, trending } = getFeaturedReviews();
 
-  const heroReview = hero || allReviews[0];
+  const featuredSlides = allReviews.filter((r) => r.featured).slice(0, 5);
+  const heroSlides = featuredSlides.length > 0 ? featuredSlides : hero ? [hero] : allReviews.slice(0, 1);
 
   return (
     <div className="space-y-8 sm:space-y-10">
       
-      {/* Hero Section: Featured Blockbuster Review */}
-      {heroReview && (
-        <section className="relative rounded-2xl overflow-hidden border border-zinc-800 bg-zinc-900 group">
-          {/* Backdrop Image */}
-          <div className="relative w-full min-h-[460px] sm:min-h-[540px] lg:min-h-[600px] xl:min-h-[640px] flex items-end">
-            <Image
-              src={heroReview.backdrop || heroReview.image}
-              alt={heroReview.title}
-              fill
-              priority
-              className="object-cover brightness-75"
-              sizes="(max-width: 1680px) 100vw, 1680px"
-            />
-            {/* Cinematic Gradient Overlays */}
-            <div className="absolute inset-0 bg-gradient-to-t from-[#090a0f] via-[#090a0f]/60 to-transparent" />
-            <div className="absolute inset-0 bg-gradient-to-r from-[#090a0f] via-[#090a0f]/40 to-transparent" />
-
-            {/* Hero Text Content */}
-            <div className="relative z-10 p-6 sm:p-10 lg:p-14 xl:p-16 max-w-4xl space-y-4">
-              {/* Badges */}
-              <div className="flex flex-wrap items-center gap-2 sm:gap-3">
-                <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-red-600 text-white text-xs font-bold uppercase tracking-wider">
-                  <Flame className="w-3.5 h-3.5 fill-white" />
-                  Trending Spotlight
-                </span>
-                <span className="px-3 py-1 rounded-full bg-zinc-950/80 text-zinc-300 text-xs font-semibold border border-zinc-700">
-                  {heroReview.category}
-                </span>
-                <span className="px-3 py-1 rounded-full bg-amber-950/60 text-amber-300 text-xs font-bold border border-amber-500/30">
-                  Verdict: {heroReview.verdict}
-                </span>
-              </div>
-
-              {/* Title */}
-              <h1 className="text-3xl sm:text-4xl lg:text-5xl xl:text-6xl font-black text-white tracking-tight leading-tight">
-                <Link
-                  href={`/reviews/${heroReview.slug}`}
-                  className="hover:text-red-400 transition-colors"
-                >
-                  {heroReview.title}
-                </Link>
-              </h1>
-
-              {/* Star Rating & Quick Specs */}
-              <div className="flex flex-wrap items-center gap-4 text-xs sm:text-sm text-zinc-300">
-                <div className="p-2 rounded-xl bg-zinc-950/80 border border-zinc-700">
-                  <RatingStars rating={heroReview.rating} maxRating={10} size="md" />
-                </div>
-                <span>Dir: <strong className="text-white">{heroReview.director}</strong></span>
-                <span>•</span>
-                <span>Runtime: <strong className="text-white">{heroReview.runtime}</strong></span>
-                <span>•</span>
-                <span>Platform: <strong className="text-zinc-200">{heroReview.platform}</strong></span>
-              </div>
-
-              {/* Excerpt */}
-              <p className="text-sm sm:text-base text-zinc-300 line-clamp-3 leading-relaxed max-w-3xl pt-1">
-                {heroReview.description}
-              </p>
-
-              {/* Action Buttons */}
-              <div className="pt-3 flex flex-wrap items-center gap-3">
-                <Link
-                  href={`/reviews/${heroReview.slug}`}
-                  className="px-6 py-3.5 rounded-xl bg-red-600 hover:bg-red-500 text-white font-bold text-sm flex items-center gap-2 transition-colors cursor-pointer"
-                >
-                  <Play className="w-4 h-4 fill-white" />
-                  Read Full Review
-                </Link>
-                <Link
-                  href={`/category/${heroReview.category.toLowerCase().replace(/\s+/g, "-")}`}
-                  className="px-5 py-3.5 rounded-xl bg-zinc-900 hover:bg-zinc-800 text-zinc-200 font-semibold text-sm border border-zinc-700 transition-colors"
-                >
-                  More in {heroReview.category}
-                </Link>
-              </div>
-            </div>
-          </div>
-        </section>
-      )}
+      {/* Hero Section: Multi-Slide Featured Blockbuster Spotlight */}
+      <HeroSpotlight slides={heroSlides} />
 
       {/* Trending Picks Strip */}
       {trending.length > 0 && (

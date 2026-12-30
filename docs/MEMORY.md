@@ -78,6 +78,13 @@ This document stores persistent historical context, key architectural decisions,
 
 ---
 
+### Decision 8: Full-Bleed Multi-Slide Hero Spotlight, Zero-Login Watchlist & Mobile UX
+- **Full-Bleed Fixed-Height Hero (`HeroSpotlight.tsx`):** Upgraded homepage spotlight to 5 featured slides with `w-screen -ml-[50vw] -mr-[50vw] -mt-6` edge-to-edge bleed flush against the sticky navbar, fixed responsive height (`h-[500px]..xl:h-[620px]`) + `line-clamp-2` titles so slide switches never shift layout, 6-second auto-rotation (pauses on hover), stacked `duration-1000` opacity crossfade with `heroZoomOut` (`scale(1.09)` → `scale(1)`), and `flex-nowrap` horizontal CTA buttons on 320px+ mobile screens.
+- **Zero-Login Watchlist (`useWatchlist.ts`):** Added `localStorage`-backed bookmarking (`cineverse_watchlist`) synced via custom window events across `ReviewCard.tsx` and `ReviewFilterGrid.tsx`.
+- **Genre & Discovery Controls:** Added dynamic Genre filter dropdown, `"Surprise Me"` (`7.5+` rated random picker), and a symmetrical 2-column mobile grid (`grid-cols-2`) in `ReviewFilterGrid.tsx`.
+
+---
+
 ## 3. Essential Commands Reference
 
 ```powershell

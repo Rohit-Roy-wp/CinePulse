@@ -1,10 +1,13 @@
+"use client";
+
 import React from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { ReviewPost } from "@/lib/types";
 import { RatingStars } from "./RatingStars";
-import { Calendar, Clock } from "lucide-react";
+import { Calendar, Clock, Bookmark } from "lucide-react";
 import { formatDate } from "@/lib/utils";
+import { useWatchlist } from "@/lib/useWatchlist";
 
 interface ReviewCardProps {
   review: ReviewPost;
@@ -12,6 +15,8 @@ interface ReviewCardProps {
 
 export function ReviewCard({ review }: ReviewCardProps) {
   const imageSrc = (review.backdrop && review.backdrop.trim()) || (review.image && review.image.trim()) || null;
+  const { isInWatchlist, toggleWatchlist } = useWatchlist();
+  const saved = isInWatchlist(review.slug);
 
   return (
     <article className="group rounded-xl overflow-hidden flex flex-col border border-zinc-800 bg-zinc-900 hover:border-zinc-700 transition-colors">
@@ -39,11 +44,30 @@ export function ReviewCard({ review }: ReviewCardProps) {
           </div>
         </div>
 
-        {/* Bottom Platform Tag */}
-        <div className="absolute bottom-3 left-3">
-          <span className="text-[11px] font-medium text-zinc-300 bg-zinc-950/90 px-2 py-0.5 rounded border border-zinc-800">
+        {/* Bottom Platform Tag & Watchlist Bookmark */}
+        <div className="absolute bottom-3 left-3 right-3 flex items-center justify-between gap-2">
+          <span className="text-[11px] font-medium text-zinc-300 bg-zinc-950/90 px-2 py-0.5 rounded border border-zinc-800 truncate">
             {review.platform}
           </span>
+          <button
+            type="button"
+            suppressHydrationWarning
+            onClick={(e) => {
+              e.preventDefault();
+              e.stopPropagation();
+              toggleWatchlist(review.slug);
+            }}
+            aria-label={saved ? `Remove ${review.title} from watchlist` : `Save ${review.title} to watchlist`}
+            aria-pressed={saved}
+            title={saved ? "Saved in Watchlist" : "Save to Watchlist"}
+            className={`w-7 h-7 rounded-lg flex items-center justify-center border transition-colors cursor-pointer shrink-0 ${
+              saved
+                ? "bg-amber-950/90 border-amber-500/50 text-amber-400"
+                : "bg-zinc-950/90 border-zinc-700 text-zinc-300 hover:text-white hover:border-zinc-500"
+            }`}
+          >
+            <Bookmark className={`w-3.5 h-3.5 ${saved ? "fill-amber-400" : ""}`} />
+          </button>
         </div>
       </Link>
 

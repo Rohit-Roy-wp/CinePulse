@@ -113,6 +113,13 @@ This document tracks all completed engineering milestones, active features, and 
 - [x] Audited all **82 reviews**: 0 YAML errors, 0 remaining `[citation]` tags, 0 invalid categories, and 0 missing poster/backdrop images.
 - [x] Updated recent Dec 2026 box office figures and milestones across 9 theatrical reviews (*King*, *Avengers: Doomsday*, *Dune: Part Three*, *Eetha*, *Love Bite*, *OM: Operation Mole*, *Maatrubhumi*, *Yeh Prem Mol Liya*, *Mr. and Mrs. Grey*).
 
+### Milestone 16: Discovery & Cinema UX Upgrade (Inspired by AllFilms)
+- [x] Built interactive multi-slide `HeroSpotlight.tsx` with edge-to-edge full-bleed layout, fixed responsive height (zero layout jump across slides), 6-second auto-rotation, 1000ms stacked backdrop crossfade + zoom-out (`animate-hero-zoom`), horizontal mobile CTA buttons, and bottom-right clickable mini-thumbnails for up to 5 featured reviews.
+- [x] Implemented zero-login `localStorage` Watchlist (`src/lib/useWatchlist.ts`) with live cross-component sync, bookmark toggle on `ReviewCard.tsx`, and `"Watchlist (X)"` filter tab in `ReviewFilterGrid.tsx`.
+- [x] Added dynamic **Genre Dropdown** filter (`Action`, `Drama`, `Sci-Fi`, `Thriller`, etc.) and **"Surprise Me"** random high-rated (`7.5+`) review picker in `ReviewFilterGrid.tsx`, with a clean 2-column mobile control grid.
+- [x] Removed redundant top padding on empty `AdSlot` leaderboard wrapper in `src/app/layout.tsx` so the hero sits flush beneath the sticky navbar.
+- [x] Verified TypeScript (`npx tsc --noEmit`) with 0 errors and updated documentation.
+
 ---
 
 ## 2. Active Roadmap & Future Tasks

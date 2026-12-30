@@ -88,6 +88,7 @@ CinePulse/
 │   │   │   ├── Footer.tsx     # 5-column editorial footer
 │   │   │   └── SiteHeader.tsx # Header state wrapper
 │   │   ├── reviews/
+│   │   │   ├── HeroSpotlight.tsx # Multi-slide hero spotlight with thumbnail strip
 │   │   │   ├── Pagination.tsx # Numbered pagination controls (12 items/page)
 │   │   │   ├── ReviewCard.tsx # 4-column responsive critique card
 │   │   │   ├── ReviewFilterGrid.tsx # Category filter, search, & sort
@@ -103,6 +104,7 @@ CinePulse/
 │       ├── interviews.ts      # Exclusive interviews filesystem reader & query methods
 │       ├── reviews.ts         # Content filesystem reader & query methods
 │       ├── types.ts           # TypeScript interfaces (ReviewPost, Frontmatter)
+│       ├── useWatchlist.ts    # Client-side localStorage watchlist hook & sync
 │       └── utils.ts           # Date formatters, reading time, parsers
 ```
 
